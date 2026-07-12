@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply m-0 min-h-screen text-slate-700 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 52%, #ffffff 100%);
+  }
+  body::before, body::after { content: ""; position: fixed; z-index: -1; border-radius: 9999px; filter: blur(80px); pointer-events: none; opacity: .65; }
+  body::before { width: 30rem; height: 30rem; left: -14rem; top: 8rem; background: rgba(147, 197, 253, .18); }
+  body::after { width: 24rem; height: 24rem; right: -12rem; top: 38rem; background: rgba(186, 230, 253, .13); }
+  ::selection { @apply bg-navy-100 text-navy-900; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow { @apply text-sm font-semibold tracking-[0.18em] text-navy-600; }
+  .section-title { @apply mt-3 text-3xl font-bold tracking-[-0.03em] text-navy-900 sm:text-4xl; }
+  .button-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-gradient-to-r from-navy-900 to-navy-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-navy-900/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-navy-900/20 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2; }
+  .button-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/55 px-5 py-3 text-sm font-semibold text-navy-900 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/80 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2; }
+  .glass-card { @apply border border-white/80 bg-white/60 shadow-[0_18px_60px_rgba(30,64,110,0.10)] backdrop-blur-2xl; }
+  .gradient-text { @apply bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 bg-clip-text text-transparent; }
+  .page-enter { animation: page-enter .65s cubic-bezier(.22,1,.36,1) both; }
+  .scroll-reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } .scroll-reveal { opacity: 1; transform: none; transition: none; } }
