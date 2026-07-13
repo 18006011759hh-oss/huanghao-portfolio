@@ -2,7 +2,7 @@ import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
-const nav = [{ label: '首页', to: '/' }, { label: '项目作品', to: '/#projects' }, { label: '关于我', to: '/#about' }, { label: '联系我', to: '/#contact' }]
+const nav = [{ label: '首页', to: '/' }, { label: '项目作品', to: '/#projects' }, { label: '工作经历', to: '/#about' }, { label: '联系我', to: '/#contact' }]
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -17,6 +17,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {open && <nav className="border-t border-white/70 bg-white/40 px-5 py-3 backdrop-blur-2xl md:hidden">{nav.map(item => <Link key={item.label} to={item.to} className="block py-3 text-sm font-medium text-slate-700" onClick={() => setOpen(false)}>{item.label}</Link>)}</nav>}
     </header>
     <main key={location.pathname} className="page-enter">{children}</main>
-    <footer className="border-t border-white/70 bg-white/30 py-8 backdrop-blur-xl"><div className="container-page flex flex-col gap-2 text-sm text-slate-500 sm:flex-row sm:justify-between"><span>© 2026 黄浩 · 产品作品集</span><span>期待与优秀的团队一起创造好产品</span></div></footer>
+    <footer className="border-t border-white/70 bg-white/30 py-8 backdrop-blur-xl"><div className="container-page flex flex-col gap-2 text-sm text-slate-500 sm:flex-row sm:justify-between"><span>© 2026 黄浩 · 产品作品集</span><span>把问题想清楚，把方案做扎实。</span></div></footer>
   </div>
 }
