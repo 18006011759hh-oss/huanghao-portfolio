@@ -23,7 +23,7 @@ export const projects: Project[] = [
     tags: ['真实工作场景', '双角色流程', '6个核心页面', 'PRD', '交互Demo'],
     coverUrl: '/images/material-manager-cover.png',
     pdfUrl: '/files/material-manager.pdf',
-    demoUrl: 'https://material-manager-demo.vercel.app/',
+    demoUrl: 'https://material-manager-demo-huanghao-portfolio-d5c01ca8a93fe.webapps.tcloudbase.com/',
     sections: [
       { title: '项目概览', description: '项目聚焦短视频剪辑团队的素材接收、整理、查找与复用环节，通过本地文件管理和轻量协作机制，减少重复沟通与素材误用。', items: ['目标用户：新媒体运营与视频剪辑人员', '核心场景：素材入库、分类、检索、状态确认与版本管理', '主要产出：业务流程、核心原型、PRD与测试方案'] },
       { title: '项目背景', description: '在新媒体工作中，素材通常通过聊天工具、网盘和本地文件夹流转。文件命名、版本与使用状态缺少统一标准，随着项目增多，素材查找和确认成本持续上升。' },
